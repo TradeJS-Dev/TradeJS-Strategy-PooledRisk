@@ -1,0 +1,24 @@
+{
+  "schema": "tradejs-launch-report/v1",
+  "strategy": "PooledRisk",
+  "candidate": "Two shared slots for the original CupAndHandle and HeadAndShoulders signals",
+  "sourceSha256": "8a63d48b62eade97597a5524e35fe6269d3b97e21208ce46d7cc0e805c8fec8a",
+  "metrics": {
+    "trades": 443,
+    "pnl": 632.1874455996142,
+    "maxDrawdown": 89.7648495259765,
+    "maxLossStreak": 5,
+    "profitFactor": 1.3693399517710207,
+    "winRatePercent": 60.496613995485326,
+    "maxDrawdownDurationDays": 105.1875
+  },
+  "researchRiskUsdt": 10,
+  "period": {
+    "start": 1703030400000,
+    "end": 1797638400000
+  },
+  "chart": {
+    "caption": "Retrospective three-year comparison after costs at 10 USDT risk. The chart uses closed trades. The advantage is statistically inconclusive.",
+    "sha256": "de809bc2859890bf143c20b3cdec00a7bab4a30db799ef5d50ecc68820ed21e2"
+  }
+}
