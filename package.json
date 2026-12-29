@@ -1,6 +1,6 @@
 {
   "name": "@tradejs/strategy-pooled-risk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "PooledRisk shares three position slots between CupAndHandle and HeadAndShoulders on Bybit USDT perpetuals.",
   "keywords": [
     "tradejs",
