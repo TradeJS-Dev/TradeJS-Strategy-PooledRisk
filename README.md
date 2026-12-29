@@ -1,16 +1,16 @@
 # PooledRisk
 
-PooledRisk gives CupAndHandle and HeadAndShoulders two shared positions on Bybit USDT perpetuals. If one pattern has no open position, the other can use both slots. Each entry starts with a planned risk of 1 USDT by default. Two positions can therefore request 2 USDT in total. Slippage, gaps, funding and fees can increase realized losses.
+OpenThird lets CupAndHandle and HeadAndShoulders share three positions on Bybit USDT perpetuals. Either pattern can occupy all three slots. Each entry requests 1 USDT of risk by default, for a combined request of up to 3 USDT. Slippage, gaps, funding and fees can increase realized losses.
 
 ## How entries work
 
-On each M15 close, both patterns run their own detector, direction rules and deterministic quality gate. The [profiles](src/profiles.ts) preserve the original pattern settings. The optional BTC and daily range filters used by the individual strategies are off in this portfolio.
+On each M15 close, both patterns run their own detector, direction rules and deterministic quality gate. The [profiles](src/profiles.ts) preserve the original pattern settings. The optional BTC, CupSpent and daily range filters used by the individual strategies are off in this portfolio.
 
 1. Process approved signals in time order. At the same close, process CupAndHandle first and then HeadAndShoulders, with symbols in ascending order within each pattern.
-2. Let the host coordinator reserve capacity before submission. An existing position on the symbol blocks a new entry. Pending reservations count against the two slots.
+2. Let the host coordinator reserve capacity before submission. An existing position on the symbol blocks a new entry. Pending reservations count against the three slots.
 3. Keep the pattern's own exit plan. Skip rejected entries without delaying them to another bar.
 
-For example, when two CupAndHandle setups arrive on different contracts while both slots are free, both can enter. A third setup must wait for a new signal after capacity becomes available.
+If CupAndHandle has two positions and the third slot is free, the next eligible signal from either pattern can use it. A signal received while the portfolio is full is skipped.
 
 ## Install
 
@@ -39,17 +39,18 @@ Use a shared portfolio replay to test the complete symbol list. Pin the host and
 
 ## Historical comparison
 
-The [retrospective study](launch-reports/pooled-risk-two-20261226.json) covered 20 December 2023 through 18 December 2026 on 805 contracts, with 10 USDT risk per entry and 100,000 USDT simulated capital. It compared two shared slots with one reserved slot per pattern. Both arms used the original unrestricted signal streams and a 20 USDT budget.
+The [OpenThird study](launch-reports/pooled-risk-open-third-20261229.json) covered 20 December 2023 through 18 December 2026 on 805 contracts. Simulated capital was 100,000 USDT and requested risk was 10 USDT per entry. The three-slot comparison with a reserve limited each pattern to two positions.
 
-| Result after costs                      | Two shared slots | One per pattern |
-| --------------------------------------- | ---------------: | --------------: |
-| Trades                                  |              443 |             365 |
-| Net P&L, USDT                           |           632.19 |          544.37 |
-| Drawdown including open positions, USDT |           100.99 |           77.05 |
+| Result after costs                      | OpenThird | Three with a reserve | [Two shared slots](launch-reports/pooled-risk-two-20261226.json) |
+| --------------------------------------- | --------: | -------------------: | ---------------------------------------------------------------: |
+| Maximum combined risk request, USDT     |        30 |                   30 |                                                               20 |
+| Trades                                  |       485 |                  458 |                                                              443 |
+| Net P&L, USDT                           |    766.78 |               663.11 |                                                           632.19 |
+| Drawdown including open positions, USDT |     75.66 |                81.34 |                                                           100.99 |
 
-The increase in drawdown exceeded the study's limit. The confidence interval for the difference in profit includes zero. The chart measures drawdown on closed trades. The historical allocation used independent pattern streams. Live account occupancy, order acceptance, position sizing and other strategies can change the trades. The backtest does not establish a reliable advantage.
+The advantage over both comparisons was inconclusive after adjustment for multiple tests. The chart measures drawdown on closed trades. Shared account occupancy, order acceptance and position sizing can change the trades in live execution.
 
-![Historical portfolio comparison](https://raw.githubusercontent.com/TradeJS-Dev/TradeJS-Strategy-PooledRisk/main/launch-reports/pooled-risk-two-20261226.png)
+![OpenThird in green, three positions with a reserve in orange and two shared positions in blue](https://raw.githubusercontent.com/TradeJS-Dev/TradeJS-Strategy-PooledRisk/main/launch-reports/pooled-risk-open-third-20261229.png)
 
 ## Development
 

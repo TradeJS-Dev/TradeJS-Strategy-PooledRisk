@@ -13,7 +13,7 @@ test("exposes one portfolio through both module formats", () => {
   assert.equal(pool.kind, "portfolio");
   assert.equal(pool.liveScope, "children");
   assert.deepEqual(pool.execution, {
-    maxPositions: 2,
+    maxPositions: 3,
     feeRate: 0.00055,
     slippageBps: 2,
   });
@@ -59,7 +59,7 @@ test("keeps independent ownership and the frozen pre-filter profiles at both ris
     );
   }
 });
-test("retains chronological tie breaks, permits two of one pattern, excludes vetoes and never delays", () => {
+test("retains chronological tie breaks, excludes vetoes and never delays", () => {
   const [cup, shoulder] = pool
     .resolveChildren(pool.defaults)
     .map((x) => x.entry.manifest.name);
@@ -86,4 +86,22 @@ test("retains chronological tie breaks, permits two of one pattern, excludes vet
     expected,
   );
   assert.equal(pool.confirmEntry({}), null);
+});
+
+test("OpenThird allows either child to use all three slots without a reserve", () => {
+  const children = pool.resolveChildren(pool.defaults);
+  for (const { entry, config } of children) {
+    assert.equal(config.MAX_LOSS_VALUE, 1);
+    assert.equal(config.MAX_LOSS_VALUE * pool.execution.maxPositions, 3);
+    const candidates = ["C", "A", "B"].map((id) => ({
+      id,
+      strategy: entry.manifest.name,
+      symbol: id + "USDT",
+      gate: { approved: true, explicitHardBlock: false },
+    }));
+    assert.deepEqual(pool.selectEntries({ candidates }), {
+      ranked: ["A", "B", "C"],
+      pending: [],
+    });
+  }
 });

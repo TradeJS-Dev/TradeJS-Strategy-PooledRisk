@@ -75,7 +75,7 @@ export const pooledRisk: PortfolioStrategyEntry<Config> & {
   liveScope: "children",
   defaults,
   parseConfig,
-  execution: { maxPositions: 2, feeRate: 0.00055, slippageBps: 2 },
+  execution: { maxPositions: 3, feeRate: 0.00055, slippageBps: 2 },
   resolveChildren(input) {
     const { MAX_LOSS_VALUE, LEVERAGE } = parseConfig(input);
     const sizing = { MAX_LOSS_VALUE, LEVERAGE };

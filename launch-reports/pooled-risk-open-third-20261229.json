@@ -1,0 +1,24 @@
+{
+  "schema": "tradejs-launch-report/v1",
+  "strategy": "PooledRisk",
+  "candidate": "OpenThird with three shared positions and no per-pattern reservation",
+  "sourceSha256": "c3e6662523ae53930891cedc400584bcd4f875a0931283e3c9424b43fd2aed85",
+  "metrics": {
+    "trades": 485,
+    "pnl": 766.7801885629195,
+    "maxDrawdown": 68.91024380970208,
+    "maxLossStreak": 5,
+    "profitFactor": 1.4169433090170163,
+    "winRatePercent": 61.23711340206186,
+    "maxDrawdownDurationDays": 105.1875
+  },
+  "researchRiskUsdt": 10,
+  "period": {
+    "start": 1703030400000,
+    "end": 1797638400000
+  },
+  "chart": {
+    "caption": "OpenThird is the three-position series without a reserve. Results include costs at 10 USDT risk per entry. Drawdown uses closed trades. The advantage did not survive adjustment for multiple tests.",
+    "sha256": "3ef13c6a925e6650db4586b7167b71b1c0c87a91ac752a60d74dd55c08790c0d"
+  }
+}
