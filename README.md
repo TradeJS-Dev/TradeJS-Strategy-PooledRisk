@@ -2,6 +2,14 @@
 
 OpenThird lets CupAndHandle and HeadAndShoulders share three positions on Bybit USDT perpetuals. Either pattern can occupy all three slots. Each entry requests 1 USDT of risk by default, for a combined request of up to 3 USDT. Slippage, gaps, funding and fees can increase realized losses.
 
+> **[Trading risks](https://docs.tradejs.dev/introduction/trading-risks)**
+>
+> Strategy signals and settings do not constitute investment advice.
+> Backtests simulate trades on historical data and cannot guarantee future returns.
+> You can lose your entire trading capital. Leverage magnifies losses.
+> Software errors and connection or exchange failures can disrupt automated orders.
+> You are responsible for your settings, risk limits and trading decisions.
+
 ## How entries work
 
 On each M15 close, both patterns run their own detector, direction rules and deterministic quality gate. The [profiles](src/profiles.ts) preserve the original pattern settings. The optional BTC, CupSpent and daily range filters used by the individual strategies are off in this portfolio.
@@ -40,6 +48,8 @@ Use a shared portfolio replay to test the complete symbol list. Pin the host and
 ## Historical comparison
 
 The [OpenThird study](launch-reports/pooled-risk-open-third-20261229.json) covered 20 December 2023 through 18 December 2026 on 805 contracts. Simulated capital was 100,000 USDT and requested risk was 10 USDT per entry. The three-slot comparison with a reserve limited each pattern to two positions.
+
+> These results come from simulated trades. Live execution can differ, and past results do not guarantee future returns.
 
 | Result after costs                      | OpenThird | Three with a reserve | [Two shared slots](launch-reports/pooled-risk-two-20261226.json) |
 | --------------------------------------- | --------: | -------------------: | ---------------------------------------------------------------: |
